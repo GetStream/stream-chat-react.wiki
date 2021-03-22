@@ -3,7 +3,7 @@ As of version `5.0.0` `stream-chat-react` has been converted to TypeScript. The 
 In many cases TypeScript can use [inference](https://www.typescriptlang.org/docs/handbook/type-inference.html) from a provided prop to infer the generics used. It is therefore important that the proper generics be applied to the `stream-chat` client when it is instantiated. The [documentation on `stream-chat` TypeScript](https://github.com/GetStream/stream-chat-js#typescript-v2xx) has examples of how this can be done in detail. The client takes seven optional generics that correspond to the seven customizable fields that currently exist in `stream-chat`.
 
 ```typescript
-const client = new StreamChat<
+const client = StreamChat.getInstance<
   AttachmentType,
   ChannelType,
   CommandType,
@@ -29,7 +29,7 @@ All seven generics contain defaults in the `stream-chat-react` repo that you can
 To set `ChannelType` and `MessageType` for instance the initialization would be:
 
 ```typescript
-const client = new StreamChat<
+const client = StreamChat.getInstance<
   DefaultAttachmentType,
   { image?: string, nickName?: string },
   DefaultCommandType,
