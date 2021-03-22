@@ -5,4 +5,5 @@ Welcome to the stream-chat-react wiki!
   - [Component reference](https://getstream.github.io/stream-chat-react/)
 
 ## General
+  - [Typescript](https://github.com/GetStream/stream-chat-react/wiki/Typescript-support)
   - [Internationalzation](https://github.com/GetStream/stream-chat-react/wiki/Internationalization-(i18n))
