@@ -11,7 +11,7 @@ const client = new StreamChat<
   MessageType,
   ReactionType,
   UserType
->('YOUR_API_KEY', 'API_KEY_SECRET');
+>('YOUR_API_KEY');
 ```
 
 The seven customizable fields these generics extend are provided via `stream-chat-js`.
