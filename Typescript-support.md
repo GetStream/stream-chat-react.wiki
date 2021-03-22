@@ -25,3 +25,55 @@ The seven customizable fields these generics extend are provided via `stream-cha
 7. [`User`](https://github.com/GetStream/stream-chat-js/blob/534bcb09a971caea9f187f31b005e9e3b1413a67/src/types.ts#L1465)
 
 All seven generics contain defaults in the `stream-chat-react` repo that you can extend for custom data. Additional fields on the defaults i.e. `file_size`, `mime_type`, and `image` are custom fields used by `stream-chat-react` already within the SDK. When wanting to set a subset of generics the preceding and interceding generics must also be set in order for the TypeScript compiler to correctly understand intent.
+
+To set `ChannelType` and `MessageType` for instance the initialization would be:
+
+```typescript
+const client = new StreamChat<
+  DefaultAttachmentType,
+  { image?: string, nickName?: string },
+  DefaultCommandType,
+  DefaultEventType,
+  { isAdminMessage?: boolean },
+>('YOUR_API_KEY');
+```
+
+**Note:** `DefaultCommandType` extends `string & {}` instead of `string` to maintain intellisense for the included commands. In use a string union such as `'poll' | 'question'` could be used to extend them.
+
+```typescript
+type DefaultAttachmentType = Record<string, unknown> & {
+  file_size?: number | string;
+  mime_type?: string;
+};
+type DefaultChannelType = Record<string, unknown> & {
+  image?: string;
+  member_count?: number;
+  subtitle?: string;
+};
+type DefaultCommandType = string & {};
+type DefaultEventType = Record<string, unknown>;
+type DefaultMessageType = Record<string, unknown> & {
+  event?: Event<
+    DefaultAttachmentType,
+    DefaultChannelType,
+    DefaultCommandType,
+    DefaultEventType,
+    DefaultMessageType,
+    DefaultReactionType,
+    DefaultUserType
+  >;
+}
+type DefaultReactionType = Record<string, unknown>;
+export type DefaultUserTypeInternal = {
+  image?: string;
+  status?: string;
+};
+export type DefaultUserType<
+  UserType extends DefaultUserTypeInternal = DefaultUserTypeInternal
+> = UnknownType &
+  DefaultUserTypeInternal & {
+    mutes?: Array<Mute<UserType>>;
+  };
+```
+
+Core to understanding this usage is how generics [can be applied to JSX elements](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html#generic-type-arguments-in-jsx-elements).
