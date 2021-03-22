@@ -14,7 +14,7 @@ const client = new StreamChat<
 >('YOUR_API_KEY');
 ```
 
-The seven customizable fields these generics extend are provided via `stream-chat-js`.
+The seven customizable fields these generics extend are provided via `stream-chat`.
 
 1. [`Attachment`](https://github.com/GetStream/stream-chat-js/blob/534bcb09a971caea9f187f31b005e9e3b1413a67/src/types.ts#L1166)
 2. [`ChannelResponse`](https://github.com/GetStream/stream-chat-js/blob/534bcb09a971caea9f187f31b005e9e3b1413a67/src/types.ts#L104)
