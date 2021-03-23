@@ -77,3 +77,28 @@ export type DefaultUserType<
 ```
 
 Core to understanding this usage is how generics [can be applied to JSX elements](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html#generic-type-arguments-in-jsx-elements).
+
+The context hooks provided also require generics to be applied to correctly type custom returns. `useChannelContext` for instance would have the previous generics applied to it to get a correctly typed return for `channel`.
+
+```typescript
+const { channel } = useChannelContext<
+  DefaultAttachmentType,
+  { image?: string, nickName?: string },
+  DefaultCommandType,
+  DefaultEventType,
+  { isAdminMessage?: boolean },
+  >();
+```
+
+**Note:** Inference only works correctly when all generics are provided by a given input. [Partial Type Argument Inference](https://github.com/microsoft/TypeScript/issues/26242) is currently not supported in TypeScript. This is particularly relevant if the Higher Order Components are used in place of the provided context hooks. The `withChannelContext` HOC accepts the generics similarly to the `useChannelContext` hook, but because partial inference is not supported the props for the wrapped component must also be explicitly provided.
+
+```typescript
+withChannelContext<
+  MyComponentProps,
+  DefaultAttachmentType,
+  { image?: string, nickName?: string },
+  DefaultCommandType,
+  DefaultEventType,
+  { isAdminMessage?: boolean },
+>(MyComponent);
+```
