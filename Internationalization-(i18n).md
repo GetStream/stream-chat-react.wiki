@@ -8,6 +8,8 @@ Stream provides the following list of built-in translations for components:
 5. French (fr)
 6. Italian (it)
 7. Hindi (hi)
+8. Spanish (es)
+9. Portuguese (pt)
 
 The default language is English. The simplest way to start using chat components in one of the in-built languages is the following:
 
@@ -47,6 +49,7 @@ import {
   hiTranslations,
   itTranslations,
   esTranslations,
+  ptTranslations,
 } from 'stream-chat-react-native'; // or 'stream-chat-expo'
 ```
 
