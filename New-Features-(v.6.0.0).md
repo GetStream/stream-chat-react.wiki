@@ -50,6 +50,10 @@ The [CooldownTimer](https://github.com/GetStream/stream-chat-react/blob/master/s
 
 This feature is enabled for a channel server-side, with your specified number of seconds as the `cooldownInterval` argument for the `enableSlowMode` method. If enabled, the `MessageInput` will temporarily disable after sending a message, and the CooldownTimer on the left side of the input will count down until it reaches 0, at which point all functionality for the input will be restored.
 
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CooldownTimerTyping.png" alt="Custom Message Action" width="700"/>
+
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CooldownTimerCount.png" alt="Custom Message Action" width="700"/>
+
 ```
 const { StreamChat } = require('stream-chat');
 require('dotenv/config');
