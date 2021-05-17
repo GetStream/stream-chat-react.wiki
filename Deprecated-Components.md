@@ -2,15 +2,18 @@ The v6 version introduces a variety of improvements that make it easier to use a
 
 `ChannelList` Components:
 	- `ChannelListTeam`
+
 `ChannelPreview` Components:
 	- `ChannelPreviewCompact`
 	- `ChannelPreviewCountOnly`
  	- `ChannelPreviewLastMessage`
+
 `Message` Components:
 	- `FixedHeightMessage`
 	- `MessageCommerce`
 	- `MessageLivestream`
 	- `MessageTeam`
+
 `MessageInput` Components:
 	- `MessageInputLarge`
 	- `MessageInputSimple`
