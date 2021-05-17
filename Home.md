@@ -11,7 +11,7 @@ Here is a guide to help with your upgrade to v6.
 - [Deprecated Components](https://github.com/GetStream/stream-chat-react/wiki/Deprecated-Components)
 - New Features
 - How-to Guide for Building a Custom Message
-- How-to Guide for Building a Custom MessageInput and Customizing the Default MessageInput
+- [How-to Guide for Building a Custom MessageInput and Customizing the Default MessageInput](https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-MessageInput-and-Customizing-the-Default-MessageInput-(v.6.0.0))
 
 
 ## v5.0.0
