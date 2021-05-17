@@ -7,7 +7,7 @@ Stream Chat React’s v6.0.0 introduces a variety of new features as well as a r
 
 Here is a guide to help with your upgrade to v6.
 
-- Context Overview
+- [Context Overview](https://github.com/GetStream/stream-chat-react/wiki/Context-Overview)
 - Deprecated Components
 - New Features
 - How-to Guide for Building a Custom Message
