@@ -13,6 +13,8 @@ const yellAction = { ‘Yell’: yellActionHandler }
 <MessageList customMessageActions={yellAction} />
 ```
 
+![](https://github.com/GetStream/stream-chat-react/raw/master/screenshots/wiki/CustomActions.png)
+
 ## Custom Triggers
 
 New in v6 is the ability to completely override our default `MessageInput` trigger behavior by using the new `TriggerProvider` prop on `Channel`. This component defaults to [DefaultTriggerProvider](https://github.com/GetStream/stream-chat-react/blob/master/src/components/MessageInput/DefaultTriggerProvider.tsx).
