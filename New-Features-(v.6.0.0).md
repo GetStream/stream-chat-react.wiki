@@ -37,11 +37,11 @@ Please see the link from the main Wiki [menu here]((https://github.com/GetStream
 
 Message quoting is a new feature that allows you to respond to an individual message in the `MessageList`, without initiating a `Thread`. A new message will be sent to the `Channel` with the [QuotedMessage](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/QuotedMessage.tsx) UI component added. The message will display both the original, quoted message and the follow-up, response message. The newly added `Reply` message action starts the process and adjusts the `MessageInput` UI to denote the quoting. Utilize the `disableQuotedMessages` prop on the `MessageList` to disable this functionality; defaults to false.
 
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessageActions.png" alt="Custom Message Action" width="700"/>
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessageActions.png" alt="Custom Message Action" width="700"/> <br/>
 
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessageInput.png" alt="Custom Message Action" width="700"/>
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessageInput.png" alt="Custom Message Action" width="700"/> <br/>
 
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessage.png" alt="Custom Message Action" width="700"/>
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessage.png" alt="Custom Message Action" width="700"/> <br/>
 
 
 ## Cooldown Timer
