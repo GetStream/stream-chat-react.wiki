@@ -23,7 +23,7 @@ You’ll notice the `TriggerProvider` prop is unique to our library in that it�
 
 Please see the link from the main Wiki [menu here]((https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-MessageInput-and-Customizing-the-Default-MessageInput-(v.6.0.0))) for more information and to view the example code (from the below screenshot) that enables the ‘#’ character as a trigger.
 
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomTrigger.png" alt="Custom Trigger Screenshot" width="400"/>
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomTrigger.png" alt="Custom Trigger Screenshot" width="500"/>
 
 ## Channel Search
 
