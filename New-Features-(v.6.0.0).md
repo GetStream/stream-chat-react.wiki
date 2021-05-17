@@ -13,7 +13,7 @@ const yellAction = { ‘Yell’: yellActionHandler }
 <MessageList customMessageActions={yellAction} />
 ```
 
-![Custom MessageActions](https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomActions.png)
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomActions.png" alt="Custom Message Action" width="200"/>
 
 ## Custom Triggers
 
