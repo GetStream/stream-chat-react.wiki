@@ -26,6 +26,8 @@ All of the message UI components in this example have access to the `MessageCont
 #### How it all fits together
 This is the sample code for the custom component using the above mentioned components. As you can see, these components are meant to be used as building blocks and should need minimal styling in order to achieve the design you're looking for. Utilizing the `useMessageContext` hook has given us the functionality needed for each piece of this message. For more reference, the default `Message` UI component from the SDK can give you a good idea of how you can build your own: [MessageSimple](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageSimple.tsx)).
 
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomMessage.png" alt="Custom Message UI Component for Chat" width="700"/>
+
 ```jsx
 import React, { useRef } from ‘react’;
 
