@@ -29,7 +29,7 @@ Please see the link from the main Wiki [menu here]((https://github.com/GetStream
 
 [ChannelSearch](https://github.com/GetStream/stream-chat-react/blob/master/src/components/ChannelSearch/ChannelSearch.tsx) is a new UI component that searches for chat users. It can be used standalone or used in the `ChannelList` via the `showChannelSearch` prop (default is false). The input searches for users by default, but the `searchFunction` prop can be used to override this out of the box behavior. Selection of a search result will set the active channel with the selected user.
 
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/ChannelSearch.png" alt="Custom Message Action" width="400"/>
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/ChannelSearch.png" alt="Custom Message Action" width="400"/>\
 
 <img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/ChannelSearchSearching.png" alt="Custom Message Action" width="400"/>
 
