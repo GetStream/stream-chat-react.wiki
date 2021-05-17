@@ -57,17 +57,21 @@ This feature is enabled for a channel server-side, with your specified number of
 ```
 const { StreamChat } = require('stream-chat');
 require('dotenv/config');
+
 const enableSlowMode = async () => {
  const client = StreamChat.getInstance(
    'yourAPIKey',
    'yourToken'
  );
+
  const [channel] = await client.queryChannels({
    cid: 'theChannelId',
  });
+
  const response = await channel.enableSlowMode(10);
  return response;
 };
+
 enableSlowMode().then(console.log);
 ```
 
