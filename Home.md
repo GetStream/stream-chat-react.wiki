@@ -10,7 +10,7 @@ Here is a guide to help with your upgrade to v6.
 - [Context Overview](https://github.com/GetStream/stream-chat-react/wiki/Context-Overview)
 - [Deprecated Components](https://github.com/GetStream/stream-chat-react/wiki/Deprecated-Components)
 - [New Features](https://github.com/GetStream/stream-chat-react/wiki/New-Features-(v.6.0.0))
-- How-to Guide for Building a Custom Message
+- [How-to Guide for Building a Custom Message](https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-Message-(v.6.0.0))
 - [How-to Guide for Building a Custom MessageInput and Customizing the Default MessageInput](https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-MessageInput-and-Customizing-the-Default-MessageInput-(v.6.0.0))
 
 
