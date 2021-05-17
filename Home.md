@@ -8,7 +8,7 @@ Stream Chat React’s v6.0.0 introduces a variety of new features as well as a r
 Here is a guide to help with your upgrade to v6.
 
 - [Context Overview](https://github.com/GetStream/stream-chat-react/wiki/Context-Overview-(v6.0.0))
-- [Deprecated Components](https://github.com/GetStream/stream-chat-react/wiki/Deprecated-Components-(v.6.0.0))
+- [Deprecated Components](https://github.com/GetStream/stream-chat-react/wiki/Deprecated-Components-(v6.0.0))
 - [New Features](https://github.com/GetStream/stream-chat-react/wiki/New-Features-(v.6.0.0))
 - [How-to Guide for Building a Custom Message](https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-Message-(v.6.0.0))
 - [How-to Guide for Building a Custom MessageInput and Customizing the Default MessageInput](https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-MessageInput-and-Customizing-the-Default-MessageInput-(v.6.0.0))
