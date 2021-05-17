@@ -7,6 +7,7 @@ const yellActionHandler = (message: StreamMessage, event: React.BaseSyntheticEve
   // do something custom with the message and event
   window.alert(‘Yell Action Clicked!’);
 }
+
 const yellAction = { ‘Yell’: yellActionHandler }
 
 
