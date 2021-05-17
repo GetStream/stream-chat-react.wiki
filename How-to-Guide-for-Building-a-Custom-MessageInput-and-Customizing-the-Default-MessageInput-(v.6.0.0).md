@@ -32,7 +32,7 @@ const CustomEmojiIcon = () => {
 ​
 ...
 ​
-// Override the EmojiIcon prop on `Channel` with our custom ccon component:
+// Override the EmojiIcon prop on `Channel` with our custom component:
  <Channel EmojiIcon={CustomEmojiIcon}>
 ```
 ​
