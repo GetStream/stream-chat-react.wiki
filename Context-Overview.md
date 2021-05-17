@@ -3,6 +3,7 @@ The most notable context update for this new major version is the removal of `Ch
 Both `ChatContext` and `TranslationContext` did not change.
 
 Here is a complete list of the Context Providers in v6:
+
 [ChatContext](https://github.com/GetStream/stream-chat-react/blob/master/src/context/ChatContext.tsx)
 
 [TranslationContext](https://github.com/GetStream/stream-chat-react/blob/master/src/context/TranslationContext.tsx)
