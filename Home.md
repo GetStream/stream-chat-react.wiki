@@ -1,5 +1,19 @@
 Welcome to the stream-chat-react wiki!
 
+## v6.0.0
+v6 Implementation Guide
+
+Stream Chat React’s v6.0.0 introduces a variety of new features as well as a refactor of our Context providers, which eases use and increases opportunity for customization in our library.
+
+Here is a guide to help with your upgrade to v6.
+
+- Context Overview
+- Deprecated Components
+- New Features
+- How-to Guide for Building a Custom Message
+- How-to Guide for Building a Custom MessageInput and Customizing the Default MessageInput
+
+
 ## v5.0.0
   - [Tutorial](https://getstream.io/chat/react-chat/tutorial/)
   - [Component reference](https://getstream.github.io/stream-chat-react/)
