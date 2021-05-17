@@ -25,7 +25,7 @@ Please see the link from the main Wiki [menu here]((https://github.com/GetStream
 
 <img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomTrigger.png" alt="Custom Message Action" width="400"/>
 
-## ChannelSearch
+## Channel Search
 
 [ChannelSearch](https://github.com/GetStream/stream-chat-react/blob/master/src/components/ChannelSearch/ChannelSearch.tsx) is a new UI component that searches for chat users. It can be used standalone or used in the `ChannelList` via the `showChannelSearch` prop (default is false). The input searches for users by default, but the `searchFunction` prop can be used to override this out of the box behavior. Selection of a search result will set the active channel with the selected user.
 
@@ -44,7 +44,7 @@ Message quoting is a new feature that allows you to respond to an individual mes
 <img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/QuotedMessage.png" alt="Custom Message Action" width="700"/>
 
 
-## CooldownTimer
+## Cooldown Timer
 
 The [CooldownTimer](https://github.com/GetStream/stream-chat-react/blob/master/src/components/MessageInput/hooks/useCooldownTimer.tsx) is a custom UI component that displays the slow mode cooldown timer. A use case for this feature could be a livestream event where the chat administrators wish to prevent users from barraging the chat box all at once.
 
