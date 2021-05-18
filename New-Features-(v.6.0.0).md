@@ -22,7 +22,7 @@ New in v6 is the ability to completely override our default `MessageInput` trigg
 
 You’ll notice the `TriggerProvider` prop is unique to our library in that it’s a Context Provider, instead of a React component or primitive type. When overridden, the value from this provider will be injected into the `autocompleteTriggers` value of the `MessageInputContext`, rather than the `DefaultTiggerProvider` value. This allows you to avoid the hook calls that assemble our standard trigger logic, if desired. This value is then consumed by the `ChatAutoComplete` component and its children.
 
-Please see the link from the main Wiki [menu here]((https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-MessageInput-and-Customizing-the-Default-MessageInput-(v.6.0.0))) for more information and to view the example code (from the below screenshot) that enables the ‘#’ character as a trigger.
+Please see the link from the main Wiki [page here](https://github.com/GetStream/stream-chat-react/wiki/How-to-Guide-for-Building-a-Custom-MessageInput-and-Customizing-the-Default-MessageInput-(v.6.0.0)) for more information and to view the example code (from the below screenshot) that enables the ‘#’ character as a trigger.
 
 <img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomTrigger.png" alt="Custom Trigger Screenshot" width="500"/>
 
