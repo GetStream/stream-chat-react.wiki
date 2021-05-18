@@ -1,4 +1,15 @@
-The most notable context update for this new major version is the removal of `ChannelContext` as a whole. We’ve broken this down into smaller, easier-to-digest parts with similarly grouped logic and functionality: `ChannelActionContext`, `ChannelStateContext`, `ComponentContext`, and `TypingContext`. 
+The most notable context update for this new major version is the removal of `ChannelContext`. We’ve broken this down into smaller, easier-to-digest parts, with similarly grouped logic and functionality: `ChannelActionContext`, `ChannelStateContext`, `ComponentContext`, and `TypingContext`. Any old context references to `useChannelContext()` or `useContext(ChannelContext)` will no longer work. The snippets below shows what you'll need to do for old `ChannelContext` selections:
+
+Pre version 6
+```
+const { messages, openThread } = useChannelContext();
+```
+
+Version 6
+```
+const { messages } = useChannelStateContext();
+const { openThread } = useChannelActionContext();
+```
 
 Both `ChatContext` and `TranslationContext` did not change.
 
