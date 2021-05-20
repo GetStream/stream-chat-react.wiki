@@ -53,4 +53,4 @@ import {
 } from 'stream-chat-react-native'; // or 'stream-chat-expo'
 ```
 
-Please read this docs on i18n for more details and further customizations - <https://getstream.github.io/stream-chat-react/#section-streami18n>
+Please read the docs on i18n for more details and further customizations - <https://getstream.github.io/stream-chat-react/#section-streami18n>
