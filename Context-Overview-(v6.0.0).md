@@ -1,4 +1,6 @@
-The most notable context update for this new major version is the removal of `ChannelContext`. We’ve broken this down into smaller, easier-to-digest parts, with similarly grouped logic and functionality: `ChannelActionContext`, `ChannelStateContext`, `ComponentContext`, and `TypingContext`. Any old context references to `useChannelContext()` or `useContext(ChannelContext)` will no longer work. The snippets below shows what you'll need to do for old `ChannelContext` selections:
+The most notable context update for this new major version is the removal of `ChannelContext`. We’ve broken this down into smaller, easier-to-digest parts, with similarly grouped logic and functionality: `ChannelActionContext`, `ChannelStateContext`, `ComponentContext`, and `TypingContext`.
+
+Any old context references to `useChannelContext()` or `useContext(ChannelContext)` will no longer work. The snippets below shows what you'll need to do for old `ChannelContext` selections:
 
 **Pre version 6**
 ```
