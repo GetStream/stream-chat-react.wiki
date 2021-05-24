@@ -45,7 +45,7 @@ The `Channel` component exposes a `TriggerProvider` prop, which defaults to the 
 ​
 By injecting a custom `TriggerProvider` component, you can override the behavior of any of these triggers, or add your own custom trigger. Here's an example of a customer `TriggerProvider` that only provides a custom trigger bound to the `#` character:
 ​
-```
+```javascript
 import React from 'react';
 import {
    MessageInputContextProvider,
@@ -100,7 +100,7 @@ We provide a convenient hook called `useMessageInputContext` which lets you make
 ​
 Here's an example of a very stripped-down Message Input component, which shows how you can use the `useMessageInputContext` hook and use its return values to create your own custom UI component:
 ​
-```
+```javascript
 import {
  ChatAutoComplete,
  EmojiIconLarge,
@@ -153,12 +153,12 @@ export const CustomMessageInput = () => {
 
 Once you've created your custom input component, you render it by adding the `Input` prop to either the `Channel` or `MessageInput` component. Adding onto `Channel` will store the component in the `ComponentContext`, whereas adding onto `MessageInput` will override any context value.
 
-```
+```javascript
 <Channel Input={CustomMessageInput}>
   // children of Channel component
 </Channel>
 ```
 or
-```
+```javascript
 <MessageInput Input={CustomMessageInput} />
 ```
