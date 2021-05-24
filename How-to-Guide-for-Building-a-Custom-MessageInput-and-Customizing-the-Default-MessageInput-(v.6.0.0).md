@@ -150,3 +150,15 @@ export const CustomMessageInput = () => {
  );
 };
 ```
+
+Once you've created your custom input component, you render it by adding the `Input` prop to either the `Channel` or `MessageInput` component. Adding onto `Channel` will store the component in the `ComponentContext`, whereas adding onto `MessageInput` will override any context value.
+
+```
+<Channel Input={CustomMessageInput}>
+  // children of Channel component
+</Channel>
+```
+or
+```
+<MessageInput Input={CustomMessageInput} />
+```
