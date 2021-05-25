@@ -83,8 +83,7 @@ import {
    };
 
    return (
-     <MessageInputContextProvider>
-      value={newContext}>
+     <MessageInputContextProvider value={newContext}>
        {children}
      </MessageInputContextProvider>
    );
