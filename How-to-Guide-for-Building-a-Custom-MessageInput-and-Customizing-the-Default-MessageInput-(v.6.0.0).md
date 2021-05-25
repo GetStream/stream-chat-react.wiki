@@ -37,7 +37,7 @@ const CustomEmojiIcon = () => {
 ```
 ​
 ### Triggers
-The Message Input has support for triggers, i.e. when you type a special character (by default: `@` for mentions, `:` for emoji, `/` for commands), a suggestion list pops up, and when the user types a few character, the list of suggestions is filtered using that query.
+The Message Input has support for triggers, i.e. when you type a special character (by default: `@` for mentions, `:` for emoji, `/` for commands), a suggestion list pops up, and when the user types a few character, the list of suggestions is filtered using that query. 
 ​
 The default behavior of these triggers can be extended and/or overridden. This means that you can add your own custom trigger, or modify the behavior of the default triggers.
 ​
