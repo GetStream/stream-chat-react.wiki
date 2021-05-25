@@ -68,6 +68,7 @@ Here is a complete list of the Context Providers in v6:
 [TypingContext](https://github.com/GetStream/stream-chat-react/blob/master/src/context/TypingContext.tsx) - exposes the `useTypingContext` hook and returns an object of currently typing users, with key as the user ID and value as the user details object.
 
 [MessageContext](https://github.com/GetStream/stream-chat-react/blob/master/src/context/MessageContext.tsx) - brand new in v6 and provides data from the `Message` component to its child UI components by exposing the `useMessageContext` hook. With all necessary `Message` component logic grouped into one context, our `Message` UI components are highly composable and we’ve improved the ability to create a custom component.
+
 **Note:** If you're using a custom message component, you'll need to grab the message data from this context now, instead of props. `const { message } = useMessageContext();` instead of `props.message`
 
 
