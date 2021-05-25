@@ -47,10 +47,7 @@ By injecting a custom `TriggerProvider` component, you can override the behavior
 ​
 ```javascript
 import React from 'react';
-import {
-   MessageInputContextProvider,
-   useMessageInputContext,
-  } from 'stream-chat-react';
+import { MessageInputContextProvider, useMessageInputContext } from 'stream-chat-react';
 
   const options = ['some', 'thing', 'that', 'totally', 'works'];
 
@@ -77,6 +74,7 @@ import {
 
   export const CustomTriggerProvider = ({ children }) => {
    const currentContext = useMessageInputContext();
+
    const newContext = {
      ...currentContext,
      autocompleteTriggers: customTriggers,
