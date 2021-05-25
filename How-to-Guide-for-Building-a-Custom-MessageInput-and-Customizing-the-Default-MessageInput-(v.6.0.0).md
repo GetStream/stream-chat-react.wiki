@@ -37,13 +37,7 @@ const CustomEmojiIcon = () => {
 ```
 ​
 ### Triggers
-The Message Input has support for triggers, i.e. when you type a special character (by default: `@` for mentions, `:` for emoji, `/` for commands), a suggestion list pops up, and when the user types a few character, the list of suggestions is filtered using that query. 
-​
-The default behavior of these triggers can be extended and/or overridden. This means that you can add your own custom trigger, or modify the behavior of the default triggers.
-​
-The `Channel` component exposes a `TriggerProvider` prop, which defaults to the `DefaultTriggerProvider` component. This component is responsible for injecting the default set of triggers into the `autocompleteTriggers` value of the `MessageInputContext`. This value is then consumed by the `ChatAutoComplete` component and its children to make sure the default triggers work as expected.
-​
-By injecting a custom `TriggerProvider` component, you can override the behavior of any of these triggers, or add your own custom trigger. Here's an example of a customer `TriggerProvider` that only provides a custom trigger bound to the `#` character:
+The Message Input has support for triggers, i.e. when you type a special character (by default: `@` for mentions, `:` for emoji, `/` for commands), a suggestion list pops up, and when the user types a few character, the list of suggestions is filtered using that query. The default behavior of these triggers can be extended and/or overridden. This means that you can add your own custom trigger, or modify the behavior of the default triggers. The `Channel` component exposes a `TriggerProvider` prop, which defaults to the `DefaultTriggerProvider` component. This component is responsible for injecting the default set of triggers into the `autocompleteTriggers` value of the `MessageInputContext`. This value is then consumed by the `ChatAutoComplete` component and its children to make sure the default triggers work as expected. By injecting a custom `TriggerProvider` component, you can override the behavior of any of these triggers, or add your own custom trigger. Here's an example of a customer `TriggerProvider` that only provides a custom trigger bound to the `#` character:
 ​
 ```javascript
 import React from 'react';
