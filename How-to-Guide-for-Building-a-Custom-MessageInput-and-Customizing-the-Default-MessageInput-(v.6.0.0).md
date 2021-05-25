@@ -41,7 +41,7 @@ The Message Input has support for triggers, i.e. when you type a special charact
 ​
 The default behavior of these triggers can be extended and/or overridden. This means that you can add your own custom trigger, or modify the behavior of the default triggers.
 ​
-The `Channel` component exposes a `TriggerProvider` prop, which defaults to the `DefaultTriggerProvider` component. This component is responsible for injecting the default set of triggers into the `autocompleteTriggers` value of the `MessageInputContext`. This value is then consumed by the `ChatAutocomplete` component and its children to make sure the default triggers work as expected.
+The `Channel` component exposes a `TriggerProvider` prop, which defaults to the `DefaultTriggerProvider` component. This component is responsible for injecting the default set of triggers into the `autocompleteTriggers` value of the `MessageInputContext`. This value is then consumed by the `ChatAutoComplete` component and its children to make sure the default triggers work as expected.
 ​
 By injecting a custom `TriggerProvider` component, you can override the behavior of any of these triggers, or add your own custom trigger. Here's an example of a customer `TriggerProvider` that only provides a custom trigger bound to the `#` character:
 ​
@@ -54,18 +54,18 @@ import {
 
   const options = ['some', 'thing', 'that', 'totally', 'works'];
 
-  const CustomSuggestionItem = (props: any) => <div>{props.entity.name}</div>;
+  const CustomSuggestionItem = (props) => <div>{props.entity.name}</div>;
 
   const customTrigger = {
    component: CustomSuggestionItem,
-   dataProvider: (query: string, _: any, onReady: any) => {
+   dataProvider: (query, _, onReady) => {
      const filteredOptions = options
        .filter((option) => option.includes(query))
        .map((option) => ({ name: option }));
      onReady(filteredOptions, query);
    },
-   output: (entity: { name: string }) => ({
-     caretPosition: 'next' as 'next',
+   output: (entity) => ({
+     caretPosition: 'next',
      key: entity.name,
      text: entity.name,
    }),
@@ -75,14 +75,15 @@ import {
    '#': customTrigger,
   };
 
-  export const CustomTriggerProvider: React.FC = ({ children }) => {
+  export const CustomTriggerProvider = ({ children }) => {
    const currentContext = useMessageInputContext();
    const newContext = {
      ...currentContext,
      autocompleteTriggers: customTriggers,
    };
+
    return (
-     <MessageInputContextProvider< {}, {}, string, {}, {}, {}, {}, {'#': { componentProps: UnknownType; data: { name: string }; }}>
+     <MessageInputContextProvider>
       value={newContext}>
        {children}
      </MessageInputContextProvider>
