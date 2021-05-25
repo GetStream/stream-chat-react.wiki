@@ -88,10 +88,13 @@ import {
      </MessageInputContextProvider>
    );
   };
+```
 
+The `CustomTriggerProvider` component is then added as a prop onto `Channel` to override the default trigger behavior.
+
+```
 <Channel TriggerProvider={CustomerTriggerProvider}>
 ```
-​
 ​
 ## Building a custom Message Input
 The `MessageInput` component is used as a wrapper that provides all of the stateful logic that is needed to build your own Message Input UI component. It accepts a prop called `Input`, which lets you pass in your own component that consumes the `MessageInputContext`; by default this is the `MessageInputFlat` component.
