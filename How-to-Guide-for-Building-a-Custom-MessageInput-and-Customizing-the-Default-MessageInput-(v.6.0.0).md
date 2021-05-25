@@ -86,6 +86,8 @@ The `CustomTriggerProvider` component is then added as a prop onto `Channel` to 
 
 ```
 <Channel TriggerProvider={CustomerTriggerProvider}>
+  // children of Channel component
+</Channel>
 ```
 ​
 ## Building a custom Message Input
