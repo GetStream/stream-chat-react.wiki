@@ -1,102 +1,131 @@
 ## How-to Guide for Building a Custom Message
 
-Using pre-built UI components from the library, the following guide walks you through the process of building a custom `Message` component that looks great and comes packed with functionality. This component will be added to the `Channel` via its `Message` prop, and injected into our `ComponentContext`. 
+Using pre-built UI components from the library, the following guide walks you through the process of building a custom
+[Message UI](../message-components/message-ui.mdx) component that looks great and comes packed with functionality. This
+component must be added to either the `Channel` or `MessageList` component via the `Message` prop.
 
-All of the message UI components in this example have access to the `MessageContext`, and therefore can call the `useMessageContext` custom hook. The return value from this hook contains all of the values and functions needed to build the custom component.
+All of the message UI components in this example have access to the `MessageContext`, and therefore can call the `useMessageContext`
+custom hook. The return value from this hook contains all of the values and functions needed to build a Message UI component.
 
-#### UI Component Overview 
-`Attachment` is a UI component to display the `Message` Attachments. The only required prop is the attachments themselves. 
+### UI Component Overview
 
-`Avatar` displays the user’s image next to each `Message` text. The custom component will use the default circle shape and pull the image from the Message object. If the user does not have an image it will default to the initials of the user’s name.
+The custom Message UI component built below imports and uses the following UI components:
 
-`MessageOptions` is what will give the `Message` all of its functionality. Depending on the settings you have set on the app, users can edit, delete, flag, mute, pin, quote, react, and reply. This component will give the Messages the UI it needs for these actions. This component has access to the `useMessageContext` hook which provides the functionality needed to check for these user settings and permissions in order to render the correct buttons.
+- [`Attachment`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Attachment/Attachment.tsx) - displays the
+  attachments included with a message. See the [Attachments section](../message-components/attachment.mdx) for information on types
+  and props.
 
-`MessageRepliesCountButton` is a simple UI component which renders the amount of replies, if any, that a `Message` has. For the custom component, the `handleOpenThread` function pulled from `MessageContext` will be used as the onClick functionality. This will allow users to click on the replies count, opening the thread for that `Message`.
+- [`Avatar`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Avatar/Avatar.tsx) - displays the image of the
+  user that sent the message. If the user does not have an image, it will default to the initials of the user's name.
 
-`MessageStatus` will show a small `Avatar` in the corner of the `Message` when it has been read by another user. This component will also show when a message has been sent and delivered.
+- [`MessageOptions`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageOptions.tsx) - on hover,
+  shows the available options on a message (i.e., react, reply, actions). This component internally renders the `MessageActions`
+  component, which displays the available actions on a message (ex: edit, flag, pin).
 
-`MessageText` handles how the text gets rendered. It will check for translations, emojis, errors sending, and any markdown related text. `MessageText` will also render the `QuotedMessage` component, (showing inline responses) though this UI component can be overridden.
+- [`MessageRepliesCountButton`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageRepliesCountButton.tsx) - displays
+  the number of threaded replies on a message. Clicking the button will call the `handleOpenThread` function and navigate into a `Thread`
+  component that lists the replies.
 
-`ReactionSelector` shows the possible emoji reactions you can choose on a `Message`. This list of emojis can be customized, but this tutorial will use the default selector.
+- [`MessageStatus`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageStatus.tsx) - displays message
+  delivery status and shows the users who have read the message.
 
-`SimpleReactionsList` is a list of emoji reactions that render below a `Message`. For this custom UI component, the emoji and the total count of reactions will be shown.
+- [`MessageText`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageText.tsx) - formats and renders
+  the message text in markdown using [react-markdown](https://www.npmjs.com/package/react-markdown). This component also renders
+  `QuotedMessage`, which provides an additional UI wrapper if the sent message has quoted a previous message.
 
-`MessageTimestamp` renders the time when the message was sent. This is auto-formatted but you can supply a different format if you desire. It has access to the message through the `MessageContext` so it’s easy to plug into any custom component.
+- [`MessageTimestamp`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageTimestamp.tsx) - shows the
+  sent time of a message. The default format can be overridden with props.
 
-#### How it all fits together
-This is the sample code for the custom component using the above mentioned components. As you can see, these components are meant to be used as building blocks and should need minimal styling in order to achieve the design you're looking for. Utilizing the `useMessageContext` hook has given us the functionality needed for each piece of this message. For more reference, the default `Message` UI component from the SDK can give you a good idea of how you can build your own: [MessageSimple](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Message/MessageSimple.tsx)).
+- [`ReactionSelector`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Reactions/ReactionSelector.tsx) - allows
+  the connected user to select a reaction on a message. The list of emojis can be customized, but this tutorial uses the default set.
 
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomMessage.png" alt="Custom Message UI Component for Chat" width="700"/>
+- [`SimpleReactionsList`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Reactions/SimpleReactionsList.tsx) - displays
+  a minimal list of the reactions added to a message (alternate option to [`ReactionsList`](https://github.com/GetStream/stream-chat-react/blob/master/src/components/Reactions/ReactionsList.tsx)).
+
+### How it Fits Together
+
+The sample code below assembles the above UI building blocks into a fully featured Message UI component. The UI components allow you to
+pick the features you wish to employ in your message and orient them in a manner that meets your design specifications. All of the
+components consume the `MessageContext` and from pull the necessary data by using the `useMessageContext` hook.
+
+:::tip
+In advanced use cases, the pre-built, UI components may not provide enough design customization potential. In these situations, we
+recommend copying the component's functionality and adding your own design and layout.
+:::
+
+**The Code:**
 
 ```jsx
-import React, { useRef } from ‘react’;
-
+import React, { useRef } from 'react';
 import {
- Attachment,
- Avatar,
- messageHasReactions,
- MessageOptions,
- MessageRepliesCountButton,
- MessageStatus,
- MessageText,
- MessageTimestamp,
- ReactionSelector,
- SimpleReactionsList,
- useMessageContext,
-} from ‘stream-chat-react’;
+  Attachment,
+  Avatar,
+  messageHasReactions,
+  MessageOptions,
+  MessageRepliesCountButton,
+  MessageStatus,
+  MessageText,
+  MessageTimestamp,
+  ReactionSelector,
+  SimpleReactionsList,
+  useMessageContext,
+} from 'stream-chat-react';
 
-import ‘./CustomMessage.scss’;
+import './CustomMessage.scss';
 
 export const CustomMessage = () => {
- const {
-   handleOpenThread,
-   isReactionEnabled,
-   message,
-   reactionSelectorRef,
-   showDetailedReactions
- } = useMessageContext();
+  const {
+    handleOpenThread,
+    isReactionEnabled,
+    message,
+    reactionSelectorRef,
+    showDetailedReactions,
+  } = useMessageContext();
 
- const messageWrapperRef = useRef<HTMLDivElement>(null);
+  const messageWrapperRef = useRef < HTMLDivElement > null;
 
- const hasReactions = messageHasReactions(message);
+  const hasReactions = messageHasReactions(message);
 
- return (
-   <div className=‘message-wrapper’>
-     <Avatar image={message.user?.image} />
-     <div className=‘message-wrapper-content’>
-       <MessageOptions
-         displayLeft={false}
-         handleOpenThread={handleOpenThread}
-         messageWrapperRef={messageWrapperRef}
-       />
-       <div className=‘message-header’>
-         <div className=‘message-header-name’>{message.user?.name}</div>
-         <div className=‘message-header-timestamp’>
-           <MessageTimestamp />
-         </div>
-       </div>
-       {showDetailedReactions && isReactionEnabled && (
-         <ReactionSelector
-           detailedView
-           latest_reactions={message.latest_reactions}
-           own_reactions={message.own_reactions}
-           reaction_counts={message.reaction_counts || undefined}
-           ref={reactionSelectorRef}
-         />
-       )}
-       <MessageText />
-       <MessageStatus />
-       {message.attachments && <Attachment attachments={message.attachments} />}
-       {hasReactions && !showDetailedReactions && isReactionEnabled && (
-         <SimpleReactionsList
-           reaction_counts={message.reaction_counts || undefined}
-           reactions={message.latest_reactions}
-         />
-       )}
-       <MessageRepliesCountButton reply_count={message.reply_count} onClick={handleOpenThread} />
-     </div>
-   </div>
- );
+  return (
+    <div className='message-wrapper'>
+      <Avatar image={message.user?.image} />
+      <div className='message-wrapper-content'>
+        <MessageOptions
+          displayLeft={false}
+          handleOpenThread={handleOpenThread}
+          messageWrapperRef={messageWrapperRef}
+        />
+        <div className='message-header'>
+          <div className='message-header-name'>{message.user?.name}</div>
+          <div className='message-header-timestamp'>
+            <MessageTimestamp />
+          </div>
+        </div>
+        {showDetailedReactions && isReactionEnabled && (
+          <ReactionSelector
+            detailedView
+            latest_reactions={message.latest_reactions}
+            own_reactions={message.own_reactions}
+            reaction_counts={message.reaction_counts || undefined}
+            ref={reactionSelectorRef}
+          />
+        )}
+        <MessageText />
+        <MessageStatus />
+        {message.attachments && <Attachment attachments={message.attachments} />}
+        {hasReactions && !showDetailedReactions && isReactionEnabled && (
+          <SimpleReactionsList
+            reaction_counts={message.reaction_counts || undefined}
+            reactions={message.latest_reactions}
+          />
+        )}
+        <MessageRepliesCountButton reply_count={message.reply_count} onClick={handleOpenThread} />
+      </div>
+    </div>
+  );
 };
 ```
 
+**The Result:**
+
+<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomMessage.png" alt="Custom Message UI Component for Chat" width="700"/>
