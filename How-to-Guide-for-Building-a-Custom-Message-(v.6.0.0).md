@@ -48,10 +48,8 @@ The sample code below assembles the above UI building blocks into a fully featur
 pick the features you wish to employ in your message and orient them in a manner that meets your design specifications. All of the
 components consume the `MessageContext` and from pull the necessary data by using the `useMessageContext` hook.
 
-:::tip
-In advanced use cases, the pre-built, UI components may not provide enough design customization potential. In these situations, we
+**TIP:** In advanced use cases, the pre-built, UI components may not provide enough design customization potential. In these situations, we
 recommend copying the component's functionality and adding your own design and layout.
-:::
 
 **The Code:**
 
