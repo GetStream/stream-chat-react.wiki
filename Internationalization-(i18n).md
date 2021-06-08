@@ -50,7 +50,7 @@ import {
   itTranslations,
   esTranslations,
   ptTranslations,
-} from 'stream-chat-react-native'; // or 'stream-chat-expo'
+} from 'stream-chat-react';
 ```
 
 Please read the docs on i18n for more details and further customizations - <https://getstream.github.io/stream-chat-react/#section-streami18n>
