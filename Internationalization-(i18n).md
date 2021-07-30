@@ -10,6 +10,9 @@ Stream provides the following list of built-in translations for components:
 7. Hindi (hi)
 8. Spanish (es)
 9. Portuguese (pt)
+10. German (de)
+11. Japanese (ja)
+12. Korean (ko)
 
 The default language is English. The simplest way to start using chat components in one of the in-built languages is the following:
 
