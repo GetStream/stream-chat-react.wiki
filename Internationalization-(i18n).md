@@ -53,6 +53,9 @@ import {
   itTranslations,
   esTranslations,
   ptTranslations,
+  deTranslations,
+  jaTranslations,
+  koTranslations,
 } from 'stream-chat-react';
 ```
 
