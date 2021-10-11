@@ -1,1 +1,1 @@
-Welcome to the stream-chat-react wiki!
+Welcome to the stream-chat-react wiki! For implementation assistance and component overview, check out our docs: https://getstream.io/chat/docs/sdk/react/.
