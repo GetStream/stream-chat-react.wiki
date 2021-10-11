@@ -123,7 +123,3 @@ export const CustomMessage = () => {
   );
 };
 ```
-
-**The Result:**
-
-<img src="https://github.com/GetStream/stream-chat-react/blob/master/screenshots/wiki/CustomMessage.png" alt="Custom Message UI Component for Chat" width="700"/>
